@@ -1,3 +1,4 @@
+import 'package:bloc_state_management/data/dummy_data.dart';
 import 'package:bloc_state_management/pages/buttom_pages/bookings_page.dart';
 import 'package:bloc_state_management/pages/buttom_pages/home_page.dart';
 import 'package:bloc_state_management/pages/buttom_pages/profile_page.dart';
@@ -14,11 +15,18 @@ class DashboardPage extends StatefulWidget {
 
 class _DashboardPageState extends State<DashboardPage> {
   int _selectedIndex = 0;
-  final List<Widget> lstBottomScreen = [
+  late final List<Widget> lstBottomScreen = [
     HomePage(),
     SearchPage(),
     BookingsPage(),
-    ProfilePage(),
+    ProfilePage(
+      tutor: tutors.first,
+      onBack: () {
+        setState(() {
+          _selectedIndex = 0;
+        });
+      },
+    ),
   ];
 
   @override
