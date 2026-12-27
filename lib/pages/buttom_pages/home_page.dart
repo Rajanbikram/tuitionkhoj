@@ -119,8 +119,8 @@ class _HomePageState extends State<HomePage> {
               ],
             ),
 
-            heading('Top tutors'),
-            for (final tutor in tutors.take(3)) TutorCard(tutor: tutor),
+            heading('Top Tutors Near You'),
+            for (final tutor in tutors) TutorCard(tutor: tutor),
           ],
         ),
       ),
