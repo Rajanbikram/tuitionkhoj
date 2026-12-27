@@ -18,8 +18,7 @@ class _SearchPageState extends State<SearchPage> {
     final String text = searchText.trim().toLowerCase();
     final List<Tutor> results = tutors.where((tutor) {
       return tutor.name.toLowerCase().contains(text) ||
-          tutor.subject.toLowerCase().contains(text) ||
-          tutor.area.toLowerCase().contains(text);
+          tutor.subject.toLowerCase().contains(text);
     }).toList();
 
     return Scaffold(
@@ -43,7 +42,7 @@ class _SearchPageState extends State<SearchPage> {
                 });
               },
               decoration: const InputDecoration(
-                hintText: 'Name, subject or area',
+                hintText: 'Search Physics, Math...',
                 prefixIcon: Icon(Icons.search),
               ),
             ),
@@ -52,7 +51,7 @@ class _SearchPageState extends State<SearchPage> {
               const Padding(
                 padding: EdgeInsets.only(top: 40),
                 child: Text(
-                  'No tutors found. Try another subject or area.',
+                  'No tutors found. Try another name or subject.',
                   textAlign: TextAlign.center,
                   style: TextStyle(color: AppColors.grey),
                 ),
