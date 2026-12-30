@@ -1,5 +1,7 @@
+import 'package:bloc_state_management/pages/login_page.dart';
+import 'package:bloc_state_management/theme/app_theme.dart';
+import 'package:bloc_state_management/widgets/auth_header.dart';
 import 'package:material_ui/material_ui.dart';
-import 'login_page.dart';
 
 class SignupPage extends StatefulWidget {
   const SignupPage({super.key});
@@ -17,10 +19,6 @@ class _SignupPageState extends State<SignupPage> {
 
   String role = 'Student';
   bool hidePassword = true;
-
-  final Color blue = Color(0xFF4DA0E8);
-  final Color blueDark = Color(0xFF2B7FC9);
-  final Color blueLight = Color(0xFFEAF4FE);
 
   @override
   void dispose() {
@@ -72,34 +70,42 @@ class _SignupPageState extends State<SignupPage> {
     goToLogin();
   }
 
-  InputDecoration fieldStyle(String hint, {Widget? suffix}) {
-    return InputDecoration(
-      hintText: hint,
-      suffixIcon: suffix,
-      contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-      enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: BorderSide(color: Color(0xFFE2E8F0)),
-      ),
-      focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: BorderSide(color: blue, width: 1.6),
-      ),
-    );
-  }
-
-  Widget label(String text) {
+  // Label with a text field below it
+  Widget field(
+    String label,
+    String hint,
+    IconData icon,
+    TextEditingController controller, {
+    TextInputType? type,
+    bool hide = false,
+    Widget? suffix,
+  }) {
     return Padding(
-      padding: EdgeInsets.only(top: 16, bottom: 8),
-      child: Text(
-        text,
-        style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+      padding: const EdgeInsets.only(top: 18),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(label, style: const TextStyle(fontWeight: FontWeight.w600)),
+          const SizedBox(height: 8),
+          TextField(
+            controller: controller,
+            keyboardType: type,
+            obscureText: hide,
+            decoration: InputDecoration(
+              hintText: hint,
+              prefixIcon: Icon(icon),
+              suffixIcon: suffix,
+            ),
+          ),
+        ],
       ),
     );
   }
 
   Widget roleCard(String value, IconData icon) {
-    bool selected = role == value;
+    final bool selected = role == value;
+    final Color color = selected ? AppColors.primary : AppColors.grey;
+
     return Expanded(
       child: GestureDetector(
         onTap: () {
@@ -108,28 +114,22 @@ class _SignupPageState extends State<SignupPage> {
           });
         },
         child: Container(
-          height: 54,
-          margin: EdgeInsets.only(right: value == 'Student' ? 12 : 0),
+          padding: const EdgeInsets.symmetric(vertical: 16),
           decoration: BoxDecoration(
-            color: selected ? blueLight : Colors.white,
+            color: selected ? AppColors.light : Colors.white,
             borderRadius: BorderRadius.circular(14),
             border: Border.all(
-              color: selected ? blue : Color(0xFFE2E8F0),
-              width: selected ? 2 : 1,
+              color: selected ? AppColors.primary : AppColors.border,
+              width: 1.5,
             ),
           ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
+          child: Column(
             children: [
-              Icon(icon, color: selected ? blueDark : Color(0xFF475569)),
-              SizedBox(width: 8),
+              Icon(icon, color: color),
+              const SizedBox(height: 6),
               Text(
                 value,
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                  color: selected ? blueDark : Color(0xFF475569),
-                ),
+                style: TextStyle(fontWeight: FontWeight.w600, color: color),
               ),
             ],
           ),
@@ -141,247 +141,92 @@ class _SignupPageState extends State<SignupPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
-      body: SafeArea(
-        child: SingleChildScrollView(
-          child: Column(
-            children: [
-              // Top part: app name, chip, and Log In / Register switch
-              Container(
-                width: double.infinity,
-                padding: EdgeInsets.fromLTRB(20, 16, 20, 16),
-                child: Column(
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'TuitionKhoj',
-                              style: TextStyle(
-                                fontSize: 26,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                            Text(
-                              'Find Home & Online Tutors',
-                              style: TextStyle(
-                                fontSize: 13,
-                                color: Color(0xFF64748B),
-                              ),
-                            ),
-                          ],
-                        ),
-                        Container(
-                          padding:
-                              EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                          decoration: BoxDecoration(
-                            color: blueLight,
-                            borderRadius: BorderRadius.circular(20),
-                          ),
-                          child: Text(
-                            'Student / Tutor',
-                            style: TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w600,
-                              color: blueDark,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 16),
-
-                    // Log In / Register switch
-                    Container(
-                      padding: EdgeInsets.all(5),
-                      decoration: BoxDecoration(
-                        color: Color(0xFFF1F5F9),
-                        borderRadius: BorderRadius.circular(18),
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            const AuthHeader(
+              title: 'Create Account',
+              subtitle: 'Fill in your details to get started.',
+            ),
+            Padding(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'I am joining as',
+                    style: TextStyle(fontWeight: FontWeight.w600),
+                  ),
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      roleCard('Student', Icons.school_outlined),
+                      const SizedBox(width: 12),
+                      roleCard('Tutor', Icons.cast_for_education),
+                    ],
+                  ),
+                  field(
+                    'Full Name',
+                    'Your full name',
+                    Icons.person_outline,
+                    nameController,
+                  ),
+                  field(
+                    'Email Address',
+                    'you@example.com',
+                    Icons.mail_outline,
+                    emailController,
+                    type: TextInputType.emailAddress,
+                  ),
+                  field(
+                    'Phone Number',
+                    '98XXXXXXXX',
+                    Icons.phone_outlined,
+                    phoneController,
+                    type: TextInputType.phone,
+                  ),
+                  field(
+                    'Password',
+                    'At least 6 characters',
+                    Icons.lock_outline,
+                    passwordController,
+                    hide: hidePassword,
+                    suffix: IconButton(
+                      icon: Icon(
+                        hidePassword
+                            ? Icons.visibility_outlined
+                            : Icons.visibility_off_outlined,
                       ),
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: GestureDetector(
-                              onTap: goToLogin,
-                              child: Container(
-                                height: 44,
-                                alignment: Alignment.center,
-                                color: Colors.transparent,
-                                child: Text(
-                                  'Log In',
-                                  style: TextStyle(
-                                    fontSize: 15,
-                                    fontWeight: FontWeight.w600,
-                                    color: Color(0xFF64748B),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                          Expanded(
-                            child: Container(
-                              height: 44,
-                              alignment: Alignment.center,
-                              decoration: BoxDecoration(
-                                color: Colors.white,
-                                borderRadius: BorderRadius.circular(14),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: Color(0x14000000),
-                                    blurRadius: 8,
-                                    offset: Offset(0, 2),
-                                  ),
-                                ],
-                              ),
-                              child: Text(
-                                'Register',
-                                style: TextStyle(
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
+                      onPressed: () {
+                        setState(() {
+                          hidePassword = !hidePassword;
+                        });
+                      },
                     ),
-                  ],
-                ),
+                  ),
+                  field(
+                    'Confirm Password',
+                    'Re-enter password',
+                    Icons.lock_outline,
+                    confirmController,
+                    hide: hidePassword,
+                  ),
+                  const SizedBox(height: 28),
+                  ElevatedButton(
+                    onPressed: register,
+                    child: Text('Register as $role'),
+                  ),
+                  const SizedBox(height: 12),
+                  Center(
+                    child: TextButton(
+                      onPressed: goToLogin,
+                      child: const Text('Already have an account? Log in'),
+                    ),
+                  ),
+                ],
               ),
-              Divider(height: 1, color: Color(0xFFE2E8F0)),
-
-              // Form
-              Container(
-                width: double.infinity,
-                padding: EdgeInsets.fromLTRB(20, 20, 20, 24),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Create Account',
-                      style: TextStyle(
-                        fontSize: 26,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    SizedBox(height: 4),
-                    Text(
-                      'Fill in your details to get started.',
-                      style: TextStyle(color: Color(0xFF64748B)),
-                    ),
-
-                    label('I am joining as'),
-                    Row(
-                      children: [
-                        roleCard('Student', Icons.school),
-                        roleCard('Tutor', Icons.cast_for_education),
-                      ],
-                    ),
-
-                    label('Full Name'),
-                    TextField(
-                      controller: nameController,
-                      decoration: fieldStyle('Your full name'),
-                    ),
-
-                    label('Email Address'),
-                    TextField(
-                      controller: emailController,
-                      keyboardType: TextInputType.emailAddress,
-                      decoration: fieldStyle('you@example.com'),
-                    ),
-
-                    label('Phone Number'),
-                    TextField(
-                      controller: phoneController,
-                      keyboardType: TextInputType.phone,
-                      decoration: fieldStyle('98XXXXXXXX'),
-                    ),
-
-                    label('Password'),
-                    TextField(
-                      controller: passwordController,
-                      obscureText: hidePassword,
-                      decoration: fieldStyle(
-                        'At least 6 characters',
-                        suffix: IconButton(
-                          icon: Icon(
-                            hidePassword
-                                ? Icons.visibility_outlined
-                                : Icons.visibility_off_outlined,
-                            color: Color(0xFF94A3B8),
-                          ),
-                          onPressed: () {
-                            setState(() {
-                              hidePassword = !hidePassword;
-                            });
-                          },
-                        ),
-                      ),
-                    ),
-
-                    label('Confirm Password'),
-                    TextField(
-                      controller: confirmController,
-                      obscureText: hidePassword,
-                      decoration: fieldStyle('Re-enter password'),
-                    ),
-                    SizedBox(height: 28),
-
-                    // Register button
-                    Container(
-                      height: 58,
-                      width: double.infinity,
-                      child: ElevatedButton(
-                        onPressed: register,
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: blue,
-                          foregroundColor: Colors.white,
-                          elevation: 0,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(18),
-                          ),
-                        ),
-                        child: Text(
-                          'Register as $role',
-                          style: TextStyle(
-                            fontSize: 17,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
-                    ),
-                    SizedBox(height: 20),
-
-                    // Log in link
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          'Already have an account? ',
-                          style: TextStyle(color: Color(0xFF475569)),
-                        ),
-                        GestureDetector(
-                          onTap: goToLogin,
-                          child: Text(
-                            'Log in',
-                            style: TextStyle(
-                              color: blueDark,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
