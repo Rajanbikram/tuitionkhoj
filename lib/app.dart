@@ -1,4 +1,5 @@
 import 'package:bloc_state_management/pages/%20splash_page.dart';
+import 'package:bloc_state_management/theme/app_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 
@@ -11,10 +12,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'TuitionKhoj',
-      theme: ThemeData(
-        useMaterial3: true,
-        colorSchemeSeed: const Color(0xFF38BDF8),
-      ),
+      theme: appTheme,
       home: const SplashPage(),
     );
   }
