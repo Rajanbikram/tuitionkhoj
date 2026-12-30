@@ -60,10 +60,10 @@ void main() {
 
     await tester.tap(find.text('Search'));
     await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField), 'science');
+    await tester.enterText(find.byType(TextField), 'chem');
     await tester.pumpAndSettle();
-    expect(find.text('Bikash Thapa'), findsOneWidget);
-    expect(find.text('Aarati Sharma'), findsNothing);
+    expect(find.text('Dr. Priya Sharma'), findsOneWidget);
+    expect(find.text('Prof. Rajesh Verma'), findsNothing);
 
     await tester.tap(find.text('Bookings'));
     await tester.pumpAndSettle();
@@ -71,6 +71,49 @@ void main() {
 
     await tester.tap(find.text('Profile'));
     await tester.pumpAndSettle();
-    expect(find.text('Demo Student'), findsOneWidget);
+    expect(find.text('Tutor Profile'), findsOneWidget);
+    expect(find.text('Prof. Rajesh Verma'), findsOneWidget);
+
+    // Back returns to the Home tab
+    await tester.tap(find.byTooltip('Back'));
+    await tester.pumpAndSettle();
+    expect(find.text('Next class'), findsOneWidget);
+
+    await tester.tap(find.text('Profile'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Log Out'));
+    await tester.tap(find.text('Log Out'));
+    await tester.pumpAndSettle();
+    expect(find.byType(LoginPage), findsOneWidget);
+  });
+
+  testWidgets('booking a demo class adds it to bookings', (tester) async {
+    await open(tester, const DashboardPage());
+    await tester.tap(find.text('Search'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Book').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Tutor Profile'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Add favourite'));
+    await tester.pump();
+    expect(find.byTooltip('Remove favourite'), findsOneWidget);
+
+    await tester.ensureVisible(find.text('04:00 PM'));
+    await tester.tap(find.text('04:00 PM'));
+    await tester.ensureVisible(find.byType(TextField));
+    await tester.enterText(find.byType(TextField), 'Need help with optics');
+    await tester.tap(find.text('Book Demo Class'));
+    await tester.pumpAndSettle();
+    expect(find.text('Tutor Profile'), findsNothing);
+
+    await tester.tap(find.text('Bookings'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('Note: Need help with optics'),
+      100,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.textContaining('04:00 PM'), findsOneWidget);
   });
 }

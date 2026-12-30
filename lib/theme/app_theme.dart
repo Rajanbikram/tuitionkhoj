@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 // Colours used on every page
 class AppColors {
   static const Color sky = Color(0xFF38BDF8);
+  static const Color blue = Color(0xFF60B3F0);
   static const Color primary = Color(0xFF0284C7);
   static const Color light = Color(0xFFE0F2FE);
   static const Color background = Color(0xFFF8FAFC);

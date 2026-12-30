@@ -51,6 +51,16 @@ class _BookingsPageState extends State<BookingsPage> {
                   booking.time,
                   style: const TextStyle(fontWeight: FontWeight.w500),
                 ),
+                if (booking.note.isNotEmpty) ...[
+                  const SizedBox(height: 6),
+                  Text(
+                    'Note: ${booking.note}',
+                    style: const TextStyle(
+                      fontSize: 13,
+                      color: AppColors.grey,
+                    ),
+                  ),
+                ],
               ],
             ),
           ),
