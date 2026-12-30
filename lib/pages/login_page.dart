@@ -1,5 +1,7 @@
-import 'package:flutter/material.dart';
-import 'package:tuition_khoj/pages/%20dashboard_page.dart';
+
+import 'package:bloc_state_management/pages/dashboard.dart';
+import 'package:material_ui/material_ui.dart';
+
 
 import 'signup_page.dart';
 

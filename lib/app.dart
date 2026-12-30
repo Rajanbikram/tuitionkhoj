@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
-import 'package:tuition_khoj/pages/%20splash_page.dart';
+import 'package:bloc_state_management/pages/%20splash_page.dart';
+import 'package:material_ui/material_ui.dart';
+
 
 
 class MyApp extends StatelessWidget {
