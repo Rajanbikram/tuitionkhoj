@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
-import 'login_page.dart';
-import 'signup_page.dart';
+import 'package:bloc_state_management/pages/login_page.dart';
+import 'package:bloc_state_management/pages/signup_page.dart';
+import 'package:bloc_state_management/theme/app_theme.dart';
+import 'package:material_ui/material_ui.dart';
 
 class OnboardingPage extends StatefulWidget {
   const OnboardingPage({super.key});
@@ -12,10 +13,6 @@ class OnboardingPage extends StatefulWidget {
 class _OnboardingPageState extends State<OnboardingPage> {
   PageController controller = PageController();
   int currentIndex = 0;
-
-  Color blue = Color(0xFF38BDF8);
-  Color blueDark = Color(0xFF0284C7);
-  Color blueLight = Color(0xFFE0F2FE);
 
   List<Map<String, dynamic>> items = [
     {
@@ -69,32 +66,82 @@ class _OnboardingPageState extends State<OnboardingPage> {
     }
   }
 
+  // One slide: picture on top, title and text below
+  Widget slide(Map<String, dynamic> item) {
+    return Column(
+      children: [
+        Expanded(
+          child: Container(
+            width: double.infinity,
+            decoration: BoxDecoration(
+              color: AppColors.light,
+              borderRadius: BorderRadius.circular(32),
+            ),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Container(
+                padding: const EdgeInsets.all(40),
+                decoration: const BoxDecoration(
+                  color: Colors.white,
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(item['icon'], size: 96, color: AppColors.primary),
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 32),
+        Text(
+          item['title'],
+          textAlign: TextAlign.center,
+          style: const TextStyle(
+            fontSize: 26,
+            fontWeight: FontWeight.bold,
+            color: AppColors.dark,
+          ),
+        ),
+        const SizedBox(height: 12),
+        Text(
+          item['text'],
+          textAlign: TextAlign.center,
+          style: const TextStyle(
+            fontSize: 15,
+            height: 1.5,
+            color: AppColors.grey,
+          ),
+        ),
+        const SizedBox(height: 28),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    bool isLast = currentIndex == items.length - 1;
+    final bool isLast = currentIndex == items.length - 1;
 
     return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(
         child: Padding(
-          padding: EdgeInsets.fromLTRB(24, 8, 24, 24),
+          padding: const EdgeInsets.fromLTRB(24, 8, 24, 16),
           child: Column(
             children: [
-              // Skip button
-              Container(
-                height: 48,
-                width: double.infinity,
-                alignment: Alignment.centerRight,
-                child: isLast
-                    ? null
-                    : TextButton(
-                        onPressed: goToLogin,
-                        child: Text(
-                          'Skip',
-                          style: TextStyle(color: Colors.grey, fontSize: 14),
-                        ),
-                      ),
+              // App name and Skip button
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const Text(
+                    'TuitionKhoj',
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.primary,
+                    ),
+                  ),
+                  TextButton(onPressed: goToLogin, child: const Text('Skip')),
+                ],
               ),
+              const SizedBox(height: 12),
 
               // Slides
               Expanded(
@@ -106,45 +153,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                       currentIndex = index;
                     });
                   },
-                  itemBuilder: (context, index) {
-                    return Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Container(
-                          height: 260,
-                          width: 260,
-                          decoration: BoxDecoration(
-                            color: blueLight,
-                            shape: BoxShape.circle,
-                          ),
-                          child: Icon(
-                            items[index]['icon'],
-                            size: 120,
-                            color: blue,
-                          ),
-                        ),
-                        SizedBox(height: 40),
-                        Text(
-                          items[index]['title'],
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 26,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        SizedBox(height: 12),
-                        Text(
-                          items[index]['text'],
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 14,
-                            height: 1.6,
-                            color: Colors.grey,
-                          ),
-                        ),
-                      ],
-                    );
-                  },
+                  itemBuilder: (context, index) => slide(items[index]),
                 ),
               ),
 
@@ -154,65 +163,28 @@ class _OnboardingPageState extends State<OnboardingPage> {
                 children: [
                   for (int i = 0; i < items.length; i++)
                     AnimatedContainer(
-                      duration: Duration(milliseconds: 300),
-                      margin: EdgeInsets.symmetric(horizontal: 4),
+                      duration: const Duration(milliseconds: 300),
+                      margin: const EdgeInsets.symmetric(horizontal: 4),
                       height: 8,
                       width: currentIndex == i ? 26 : 8,
                       decoration: BoxDecoration(
-                        color: currentIndex == i ? blue : Color(0xFFCBD5E1),
+                        color: currentIndex == i
+                            ? AppColors.primary
+                            : AppColors.border,
                         borderRadius: BorderRadius.circular(4),
                       ),
                     ),
                 ],
               ),
-              SizedBox(height: 24),
+              const SizedBox(height: 24),
 
-              // Next / Get Started button
-              Container(
-                height: 52,
-                width: double.infinity,
-                child: ElevatedButton(
-                  onPressed: nextPage,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: blue,
-                    foregroundColor: Colors.white,
-                    elevation: 0,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                  child: Text(
-                    isLast ? 'Get Started' : 'Next',
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-                  ),
-                ),
+              ElevatedButton(
+                onPressed: nextPage,
+                child: Text(isLast ? 'Get Started' : 'Next'),
               ),
-
-              // Login link (only on the last slide)
-              Container(
-                height: 44,
-                child: isLast
-                    ? Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(
-                            'Already have an account?',
-                            style: TextStyle(fontSize: 13, color: Colors.grey),
-                          ),
-                          TextButton(
-                            onPressed: goToLogin,
-                            child: Text(
-                              'Login',
-                              style: TextStyle(
-                                fontSize: 13,
-                                fontWeight: FontWeight.w600,
-                                color: blueDark,
-                              ),
-                            ),
-                          ),
-                        ],
-                      )
-                    : null,
+              TextButton(
+                onPressed: goToLogin,
+                child: const Text('Already have an account? Log in'),
               ),
             ],
           ),

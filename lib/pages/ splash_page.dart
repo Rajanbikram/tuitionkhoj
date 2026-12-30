@@ -1,6 +1,8 @@
 import 'dart:async';
-import 'package:flutter/material.dart';
-import 'onboarding_page.dart';
+
+import 'package:bloc_state_management/pages/onboarding_page.dart';
+import 'package:bloc_state_management/theme/app_theme.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SplashPage extends StatefulWidget {
   const SplashPage({super.key});
@@ -38,53 +40,60 @@ class _SplashPageState extends State<SplashPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
-      body: SizedBox.expand(
-        child: Stack(
-          children: [
-            // Logo and text, exactly in the center
-            Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Image.asset('assets/icons/logo_color.png', width: 130),
-                  const SizedBox(height: 20),
-                  const Text(
-                    'TuitionKhoj',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 30,
-                      fontWeight: FontWeight.bold,
-                      color: Color(0xFF1E293B),
+      body: Container(
+        width: double.infinity,
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [AppColors.light, Colors.white],
+          ),
+        ),
+        child: SafeArea(
+          child: Column(
+            children: [
+              const Spacer(),
+              Container(
+                padding: const EdgeInsets.all(24),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(32),
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Color(0x1A0284C7),
+                      blurRadius: 30,
+                      offset: Offset(0, 12),
                     ),
-                  ),
-                  const SizedBox(height: 8),
-                  const Text(
-                    'Find your perfect tutor',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 14, color: Color(0xFF64748B)),
-                  ),
-                ],
+                  ],
+                ),
+                child: Image.asset('assets/icons/logo_color.png', width: 100),
               ),
-            ),
-
-            // Loading indicator at the bottom center
-            const Align(
-              alignment: Alignment.bottomCenter,
-              child: Padding(
-                padding: EdgeInsets.only(bottom: 56),
-                child: SizedBox(
-                  width: 28,
-                  height: 28,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 3,
-                    color: Color(0xFF38BDF8),
-                  ),
+              const SizedBox(height: 28),
+              const Text(
+                'TuitionKhoj',
+                style: TextStyle(
+                  fontSize: 32,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.dark,
                 ),
               ),
-            ),
-          ],
+              const SizedBox(height: 8),
+              const Text(
+                'Find your perfect tutor',
+                style: TextStyle(fontSize: 15, color: AppColors.grey),
+              ),
+              const Spacer(),
+              const SizedBox(
+                width: 26,
+                height: 26,
+                child: CircularProgressIndicator(
+                  strokeWidth: 3,
+                  color: AppColors.primary,
+                ),
+              ),
+              const SizedBox(height: 40),
+            ],
+          ),
         ),
       ),
     );
